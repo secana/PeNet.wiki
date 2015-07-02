@@ -54,4 +54,86 @@ var peHeader2 = new PEHeader(bin);`
         * BaseOfCode (RVA of the .text section)
         * BaseOfData (RVA of the .data section)
     * WINDOWSSPECIFICFIELDS
-
+        * ImageBase (Preferred location in memory for the module base)
+        * SectionAlignment
+        * FileAlignment
+        * MajorOSVersion
+        * MinorOSVersion
+        * MajorImageVersion
+        * MinorImageVersion
+        * MajorSubSystemVersion
+        * MinorSubSystemVersion
+        * Win32VersionValue
+        * SizeOfImage
+        * SizeOfHeaders
+        * Checksum (Only used to verify validity of modules being loaded into kernel space)
+        * Subsystem (The Windows subsystem that will be invoked to run the executable)
+        * DllCharacteristics
+        * SizeOfStackReserve
+        * SizeOfStackCommit
+        * SizeOfHeapReserve
+        * SizeOfHeapCommit
+        * LoaderFlags
+        * NumberOfRVAansSizes
+    * DATADIRECTORIES
+        * edataOffset
+        * edataSize
+        * idataOffset
+        * idataSize
+        * rsrcOffset
+        * rsrcSize
+        * pdataOffset
+        * pdataSize
+        * AttributeCertificateOffsetImage
+        * AttributeCertificateSizeImage
+        * relocOffsetImage
+        * relocSizeImage
+        * debugOffset
+        * debugSize
+        * Architecture1
+        * Architecture2
+        * GlobalPtrOffset
+        * Zero
+        * tlsOffset
+        * tlsSize
+        * LoadConfigTableOffsetImage
+        * LoadConfigTableSizeImage
+        * BoundImportTableOffset
+        * BoundImportTableSize
+        * ImportAddressTableOffset
+        * ImportAddressTableSize
+        * DelayImportDescriptorOffsetImage
+        * DelayImportDescriptorSizeImage
+        * CLRRuntimeHeaderOffsetObject
+        * CLRRuntimeHeaderSizeObject
+        * ImageExportDirectory
+            * Characteristics
+            * TimeDateStamp
+            * MajorVersion
+            * MinorVersion
+            * Name
+            * Base
+            * NumberOfFunctions
+            * NumberOfNames
+            * AddressOfFunctions
+            * AddressOfNames
+            * AddressOfNameOrdinals
+        * ExportFunctions []
+            * Address
+            * Name
+            * Ordinal
+        * ImageImportDescriptors []
+            * OriginalFirstThunk
+            * TimeDateStamp
+            * ForwarderChain
+            * Name
+            * FirstThunk
+            * ImageThunkData32
+                * ForwarderString
+                * Function
+                * Ordinal
+                * AddressOfData
+                * ImageImportByName []
+                    * Hint
+                    * Name
+            * NameResolved
