@@ -137,3 +137,15 @@ var peHeader2 = new PEHeader(bin);`
                     * Hint
                     * Name
             * NameResolved
+    * SectionTable
+        * SectionHeader []
+            * SectionHeaderName
+            * VirtualSize
+            * VirtualAddress
+            * SizeOfRawData
+            * PointerToRawData
+            * PointerToRelocations
+            * PointerToLineNumbers
+            * NumberOfRelocations
+            * NumberOfLineNumbers
+        * SectionFlags (Can be resolved to individual flags with the ResolveSectionFlags method)
