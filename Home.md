@@ -15,7 +15,7 @@ var peHeader2 = new PEHeader(bin);`
 
 ### Accessible Structures
 * PEHeader
-    * MSDOSHEADER
+    * MSDOSHeader
         * MZ
         * lastSize
         * PageInFiles
@@ -33,17 +33,17 @@ var peHeader2 = new PEHeader(bin);`
         * OEMIdentifier
         * OEMInformation
         * OffsetPEToSignature
-    * PESIGNATURE
+    * PESignature
         * PESignature
-    * COFFHEADER
-        * TargetMachine
+    * COFFHeader
+        * TargetMachine (Can be resolved to a string with the ResolveTargetMachine method)
         * NumberOfSections
         * TimeDateStamp
         * PointerToSymbolTable
         * NumberOfSymbols
         * SizeOfOptionalHeaders
-        * Characteristics
-    * STANDARDFIELDS
+        * Characteristics (Can be resolved to a string with the ResolveCharacteristics method)
+    * StandardFields
         * Exe (decimal number 267 for 32 bit and 532 for 64 bit)
         * lnMajVer (The version, in x.y format of the linker used to create the PE)
         * lnMnrVer 
@@ -53,7 +53,7 @@ var peHeader2 = new PEHeader(bin);`
         * AddressOfEntryPoint
         * BaseOfCode (RVA of the .text section)
         * BaseOfData (RVA of the .data section)
-    * WINDOWSSPECIFICFIELDS
+    * WindowsSpecificFields
         * ImageBase (Preferred location in memory for the module base)
         * SectionAlignment
         * FileAlignment
@@ -67,7 +67,7 @@ var peHeader2 = new PEHeader(bin);`
         * SizeOfImage
         * SizeOfHeaders
         * Checksum (Only used to verify validity of modules being loaded into kernel space)
-        * Subsystem (The Windows subsystem that will be invoked to run the executable)
+        * Subsystem (The Windows subsystem that will be invoked to run the executable. Can re resolved with the ResolveSubsystem method.)
         * DllCharacteristics
         * SizeOfStackReserve
         * SizeOfStackCommit
@@ -75,7 +75,7 @@ var peHeader2 = new PEHeader(bin);`
         * SizeOfHeapCommit
         * LoaderFlags
         * NumberOfRVAansSizes
-    * DATADIRECTORIES
+    * DataDirectories
         * edataOffset
         * edataSize
         * idataOffset
