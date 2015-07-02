@@ -6,6 +6,9 @@ Furthermore the possibility to create import hashes (ImpHash) is given. These ha
 ## Basic Usage
 In this chapter the basic usage of the library is explained.
 
+### Install
+The PeNet is available as a NuGet Package and can be added directly to Visual Studio.
+
 ### Open a PE file
 Add the library to your project. To open and parse a PE file you have to option. You can open a file on disk or parse a byte array of a PE file.
 
