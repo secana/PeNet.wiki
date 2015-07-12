@@ -12,10 +12,10 @@ The PeNet is available as a NuGet Package and can be added directly to Visual St
 ### Open a PE file
 Add the library to your project. To open and parse a PE file you have to option. You can open a file on disk or parse a byte array of a PE file.
 
-`var peHeader1 = new PEHeader(@"C:\Windows\System32\kernel32.dll");`
+`var peHeader1 = new PeNet.PeFile(@"C:\Windows\System32\kernel32.dll");`
 
 `var bin = File.ReadAllBytes(@"C:\Windows\System32\kernel32.dll");
-var peHeader2 = new PEHeader(bin);`
+var peHeader2 = new PeNet.PeFile(bin);`
 
 ### Work with the PE header
 The parsed PE header you get is split into multiple modules and sub-modules. To see how the parser structures the PE header and which information can be found where see the [Accessible Structures](https://github.com/secana/PeNet/wiki/Accessible-Structures) page.
