@@ -20,10 +20,12 @@ The following PE structures are currently implemented by PeNet. More will follow
 * e_oeminfo
 * e_res2
 * e_lfanew (Offset to NT header)
+
 ## IMAGE_NT_HEADERS
 * Signature
 * FileHeader
 * OptionalHeader
+
 ## IMAGE_FILE_HEADER
 * Machine (CPU architecture)
 * NumberOfSections
@@ -32,6 +34,7 @@ The following PE structures are currently implemented by PeNet. More will follow
 * NumberOfSymbols
 * SizeOfOptionalHeader
 * Characteristics (Exe/Dll, relocations)
+
 ## IMAGE_OPTIONAL_HEADER
 * Magic (32 bit or 64 bit)
 * MajorLinkerVersion (Required with singatures)
@@ -63,10 +66,48 @@ The following PE structures are currently implemented by PeNet. More will follow
 * SizeOfHeapCommit
 * LoaderFlags
 * NumberOfRvaAndSizes
-* DataDirectory
+* DataDirectory (Array with pointers and size to all data directories)
+
 ## IMAGE_DATA_DIRECTORY
-* 
-* 
-* 
-* 
-* 
+* VirtualAddress
+* Size
+
+## IMAGE_SECTION_HEADER
+* Name
+* PhysicalAddress
+* VirtualSize
+* VirtualAddress (Offset in memory)
+* SizeOfRawData
+* PointerToRawData (Offset in file)
+* PointerToRelocations
+* PointerToLinenumbers
+* NumberOfRelocations
+* NumberOfLinenumbers
+* Characteristics (RWX)
+
+## IMAGE_IMPORT_DESCRIPTOR
+* OriginalFirstThunk (Characteristics)
+* TimeDateStamp
+* ForwarderChain
+* Name (Name of module/DLL)
+* FirstThunk
+
+## IMAGE_THUNK_DATA
+* AddressOfData (Ordinal/ForwarderString/Function)
+
+## IMAGE_IMPORT_BY_NAME
+* Hint
+* Name
+
+## IMAGE_EXPORT_DIRECTORY
+* Characteristics
+* TimeDateStamp
+* MajorVersion
+* MinorVersion
+* Name
+* Base
+* NumberOfFunctions
+* NumberOfNames
+* AddressOfFunctions
+* AddressOfNames
+* AddressOfNameOrdinals
