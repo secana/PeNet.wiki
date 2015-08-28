@@ -111,3 +111,43 @@ The following PE structures are currently implemented by PeNet. More will follow
 * AddressOfFunctions
 * AddressOfNames
 * AddressOfNameOrdinals
+
+## IMAGE_RESOURCE_DIRECTORY
+* Characteristics
+* TimeDateStamp
+* MajorVersion
+* MinorVersion
+* NumberOfNameEntries
+* NumberOfIdEntries
+* DirectoryEntries []
+
+## IMAGE_RESOURCE_DIRECTORY_ENTRY
+* Name
+* ID
+* OffsetToData
+* OffsetToDirectory
+* DataIsDirectory (true/false)
+* IsNamedEntry (true/false)
+* IsIdEntry (true/false)
+
+## RUNTIME_FUNCTION
+* FunctionStart
+* FunctionEnd
+* UnwindInfo
+
+## UNWIND_CODE
+* CodeOffset
+* UnwindOp
+* Opinfo
+* FrameOffset
+
+## UNWIND_INFO
+* Version
+* Flags
+* SizeOfProlog
+* CountOfCodes
+* FrameRegister
+* UnwindCode []
+* ExceptionHandler
+* FunctionEntry
+* ExceptionData []
