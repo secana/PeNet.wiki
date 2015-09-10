@@ -151,3 +151,12 @@ The following PE structures are currently implemented by PeNet. More will follow
 * ExceptionHandler
 * FunctionEntry
 * ExceptionData []
+
+## WIN_CERTIFICATE
+* dwLength
+* wRevision
+* wCertificateType
+* bCertificate
+
+If the certificate if of the type PKCS7 you can access the parsed certificate with the PKCS7 property.
+You find all information of contained in the certificate in this structure (issuer, date etc.).
