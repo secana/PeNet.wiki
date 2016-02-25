@@ -12,10 +12,14 @@ The PeNet is available as a NuGet Package and can be added directly to Visual St
 ### Open a PE file
 Add the library to your project. To open and parse a PE file you have to option. You can open a file on disk or parse a byte array of a PE file.
 
-`var peHeader1 = new PeNet.PeFile(@"C:\Windows\System32\kernel32.dll");`
+```C#
+var peHeader1 = new PeNet.PeFile(@"C:\Windows\System32\kernel32.dll");
+```
 
-`var bin = File.ReadAllBytes(@"C:\Windows\System32\kernel32.dll");
-var peHeader2 = new PeNet.PeFile(bin);`
+```C#
+var bin = File.ReadAllBytes(@"C:\Windows\System32\kernel32.dll");
+var peHeader2 = new PeNet.PeFile(bin);
+```
 
 ### Work with the PE header
 The parsed PE header you get is split into multiple modules and sub-modules. To see how the parser structures the PE header and which information can be found where see the [Accessible Structures](https://github.com/secana/PeNet/wiki/Accessible-Structures) page.
@@ -23,32 +27,49 @@ Here are a few little examples.
 
 Get the file alignment of the pe file:
 
-`var fileAlignment = peHeader.WindowsSpecificFields.FileAlignment;`
+```C#
+var fileAlignment = peHeader.WindowsSpecificFields.FileAlignment;
+```
 
 Get the imported functions of the pe file:
 
-`var if = peHeader.peHeader.DataDirectories.ImageImportDescriptors;``
+```C#
+var if = peHeader.peHeader.DataDirectories.ImageImportDescriptors;
+```
 
 Get the exported function of the pe file:
 
-`var ef = peHeader.DataDirectories.ExportFunctions;`
+```C#
+var ef = peHeader.DataDirectories.ExportFunctions;
+```
 
 ### To String
 Any of the pe header modules has a ToString() method. 
 For example to get the MSDOSHEADER as a string you can use:
 
-`var s = peHeader.MSDOSHeader.ToString();`
+```C#
+var s = peHeader.MSDOSHeader.ToString();
+```
 
 If you want the whole pe file as a string you can simple type:
 
-`var pe = peHeader.ToString()`
+```C#
+var pe = peHeader.ToString()
+```
 
 This will give you all information contained in the PE header. Usually this is a lot due to imported and exported functions.
 
 ### Import Hash
 The GetImpHash() method computes the import hash for the PE file. 
 
-`var ih = peHeader.GetImpHash();`
+```C#
+var ih = peHeader.GetImpHash();
+```
+
+Alternatively you can access the import hash with the property ImpHash.
+```C#
+var ih = peHeader.ImpHash
+``` 
 
 The algorithm works like the following:
 
