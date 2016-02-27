@@ -17,3 +17,36 @@ var peFile = new PeNet.PeFile("c:\windows\system32\calc.exe");
 Console.WriteLine(PeNet.Utility.ResolveCharacteristics(peFile.ImageNtHeaders.FileHeader.Characteristics));
 ```
 Output: `EXE`
+### Resolve the Resource Identifier
+The resource identifier in the resource section describes what type of resource the resource is, if
+it's not a named resource.
+```C#
+var pe = new PeNet.PeFile(@"c:\windows\system32\calc.exe");
+var id = pe.ImageResourceDirectory[0].DirectoryEntries[0].ID;
+Console.WriteLine(PeNet.Utility.ResolveResourceId(id));
+```
+Output: `Icon`
+### Resolve the Subsystem
+The subsystem describes which subsystem Windows uses to execute the application. Mostly it's "Windows/GUI" or "Windows non-GUI".
+```C#
+var pe = new PeNet.PeFile(@"c:\windows\system32\calc.exe");
+var subsystem = pe.ImageNtHeaders.OptionalHeader.Subsystem;
+Console.WriteLine(PeNet.Utility.ResolveSubsystem(subsystem));
+```
+Output: `Windows/GUI`
+### Resolve the Section Flags
+The section flags (characteristics) describing the different modes of a section. For e.g, if the section contains code and is executable. The example below show the section flags for the first section of calc.exe.
+```C#
+var pe = new PeNet.PeFile(@"c:\windows\system32\calc.exe");
+var characteristics = pe.ImageSectionHeaders[0].Characteristics;
+var flags = PeNet.Utility.ResolveSectionFlags(characteristics);
+foreach(var flag in flags)
+    Console.WriteLine(flag);
+```
+Output:
+
+```
+IMAGE_SCN_CNT_CODE
+IMAGE_SCN_MEM_EXECUTE
+IMAGE_SCN_MEM_READ
+```
