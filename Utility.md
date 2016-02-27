@@ -1,5 +1,21 @@
 # Utility Class
 The Utility class provides function which are useful if you work with PE files.
+## RVA to raw file address
+If you work with PE files on disk, you need to compute the offset of a variable in the file from a given relative virtual address (RVA). To handle this task, the Utility class provides the RVAtoFileMapping function.
+The code below shows how the RVA of the entry point can be converted in the raw file offset.
+```C#
+var pe = new PeNet.PeFile(@"c:\windows\system32\calc.exe");
+var ep = pe.ImageNtHeaders.OptionalHeader.AddressOfEntryPoint;
+Console.WriteLine($"Entry Point RVA: {ep}");
+Console.WriteLine($"Entry Point Raw: {PeNet.Utility.RVAtoFileMapping(ep, pe.ImageSectionHeaders)}");
+```
+
+Output:
+```
+Entry Point RVA: 8928
+Entry Point Raw: 5856
+```
+
 ## Resolve Functions
 Resolve functions are little helpers which will interpret the values of some PE file properties. The values in the PE file are converted to a human readable string with some meaning.
 ### Resolve the machine type
