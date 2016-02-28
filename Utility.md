@@ -32,7 +32,25 @@ The characteristics describes if the PE files is an EXE or DLL. Both flags are p
 var peFile = new PeNet.PeFile("c:\windows\system32\calc.exe");
 Console.WriteLine(PeNet.Utility.ResolveCharacteristics(peFile.ImageNtHeaders.FileHeader.Characteristics));
 ```
-Output: `EXE`
+Output:
+```
+File Characteristics
+RelocStripped                 :     False
+ExecutableImage               :      True
+LineNumbersStripped           :     False
+LocalSymbolsStripped          :     False
+AggressiveWsTrim              :     False
+LargeAddressAware             :     False
+BytesReversedLo               :     False
+Machine32Bit                  :      True
+DebugStripped                 :     False
+RemovableRunFromSwap          :     False
+NetRunFroMSwap                :     False
+System                        :     False
+DLL                           :     False
+UpSystemOnly                  :     False
+BytesReversedHi               :     False
+```
 ### Resolve the Resource Identifier
 The resource identifier in the resource section describes what type of resource the resource is, if
 it's not a named resource.
