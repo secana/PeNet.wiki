@@ -19,9 +19,6 @@ trie.Add("not in the binary", Encoding.ASCII, "pattern3");
 // Add a byte pattern to match for.
 trie.Add(new byte[] {0x54, 0x40, 0x00, 0x00, 0xe0, 0x41}, "pattern4");
 
-// Build the trie.
-trie.Build();
-
 // Match all pattern in the PE file.
 var matches = trie.Find(pe.Buff);
             
