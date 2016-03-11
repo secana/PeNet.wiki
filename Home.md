@@ -1,5 +1,6 @@
 # PeNet
-The PeNet library allows the parsing of Windows PE headers with the .Net framework. The library is fully implemented in C# and has no dependencies on the native Windows API.
+The PeNet library allows the parsing of Windows PE headers with the .Net framework. The library is fully implemented in C# and has no dependencies on the native Windows API. The only exception is the functionality to verify a PE file signature, since .Net has no API for it, the native API is used here transparently.
+See http://geekswithblogs.net/robp/archive/2007/05/04/112250.aspx for the code used to check the signature.
 
 Furthermore the possibility to create import hashes (ImpHash) is given. These hashes are often used in malware analysis and until now, no C# library supported the ImpHash algorithm.
 
